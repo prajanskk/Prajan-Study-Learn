@@ -1,0 +1,32 @@
+{
+  "name": "prajan-study-learn",
+  "version": "1.0.0",
+  "description": "Prajan Study & Learn - Interactive learning platform",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prajanskk/Prajan-Study-Learn.git"
+  },
+  "keywords": [
+    "education",
+    "learning",
+    "quiz"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/prajanskk/Prajan-Study-Learn/issues"
+  },
+  "homepage": "https://github.com/prajanskk/Prajan-Study-Learn#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  },
+  "devDependencies": {
+    "vite": "^6.4.3"
+  }
+}
