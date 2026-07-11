@@ -1,0 +1,490 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Prajan — Study & Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#080C22;
+  --surface:#0F1535;
+  --surface2:#161D40;
+  --border:#1E2A55;
+  --txt:#E8EEFF;
+  --txt-dim:#8A99CC;
+  --blue:#4F8EF7;
+  --mint:#00E5C3;
+  --amber:#FFB830;
+  --violet:#A855F7;
+  --red:#FF5A7E;
+  --green:#22D47B;
+  --radius:16px;
+  --transition:0.3s cubic-bezier(.4,0,.2,1);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── CANVAS BG ── */
+#bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;opacity:.35;
+}
+
+/* ── LAYOUT ── */
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+
+/* ── NAV ── */
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  background:rgba(8,12,34,.7);
+  position:sticky;top:0;z-index:100;
+}
+.logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:1.5rem;letter-spacing:-.02em;
+  background:linear-gradient(135deg,var(--blue),var(--mint));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.logo span{font-weight:300;opacity:.7}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-score{
+  display:flex;align-items:center;gap:.5rem;
+  background:var(--surface);border:1px solid var(--border);
+  padding:.4rem .9rem;border-radius:999px;font-size:.85rem;
+}
+.star-icon{color:var(--amber);font-size:1rem}
+#total-score{font-weight:600;color:var(--amber)}
+
+/* ── HERO ── */
+.hero{
+  text-align:center;padding:5rem 2rem 3rem;
+  position:relative;
+}
+.hero-eyebrow{
+  display:inline-block;
+  font-size:.75rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mint);border:1px solid rgba(0,229,195,.3);
+  padding:.3rem .8rem;border-radius:999px;margin-bottom:1.4rem;
+}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.1;
+  letter-spacing:-.03em;margin-bottom:1rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--blue) 0%,var(--violet) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{
+  max-width:520px;margin:0 auto 2.5rem;
+  color:var(--txt-dim);font-size:1.05rem;line-height:1.7;
+}
+.hero-stats{
+  display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap;
+  margin-bottom:3.5rem;
+}
+.stat{text-align:center}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2rem;font-weight:700;
+  background:linear-gradient(135deg,var(--blue),var(--mint));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-lbl{font-size:.78rem;color:var(--txt-dim);letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem}
+
+/* ── SUBJECT CARDS ── */
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.5rem;font-weight:600;margin-bottom:1.5rem;
+  letter-spacing:-.02em;
+}
+.subject-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.25rem;padding:0 2.5rem 4rem;max-width:1200px;margin:0 auto;width:100%;
+}
+.subject-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem 1.8rem;
+  cursor:pointer;transition:var(--transition);
+  position:relative;overflow:hidden;
+}
+.subject-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--card-color);
+}
+.subject-card::after{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,var(--card-glow) 0%,transparent 70%);
+  transition:var(--transition);
+}
+.subject-card:hover{
+  border-color:var(--card-color);
+  transform:translateY(-4px);
+  box-shadow:0 20px 60px var(--card-shadow);
+}
+.subject-card:hover::after{opacity:.6;transform:scale(1.2)}
+.subject-card[data-subject="science"]{--card-color:var(--mint);--card-glow:rgba(0,229,195,.25);--card-shadow:rgba(0,229,195,.12)}
+.subject-card[data-subject="math"]{--card-color:var(--amber);--card-glow:rgba(255,184,48,.25);--card-shadow:rgba(255,184,48,.12)}
+.subject-card[data-subject="cs"]{--card-color:var(--violet);--card-glow:rgba(168,85,247,.25);--card-shadow:rgba(168,85,247,.12)}
+
+.card-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.1rem;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.card-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.2rem;font-weight:600;margin-bottom:.4rem;
+}
+.card-desc{font-size:.875rem;color:var(--txt-dim);line-height:1.6;margin-bottom:1.2rem}
+.card-meta{display:flex;align-items:center;justify-content:space-between}
+.card-badge{
+  font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  padding:.25rem .65rem;border-radius:999px;
+  background:rgba(255,255,255,.06);color:var(--card-color);
+  border:1px solid var(--card-color);
+}
+.card-arrow{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--card-color);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;font-weight:700;transition:var(--transition);
+}
+.subject-card:hover .card-arrow{transform:translateX(3px)}
+
+.card-progress-bar{
+  height:3px;background:rgba(255,255,255,.06);border-radius:2px;
+  margin-top:1rem;overflow:hidden;
+}
+.card-progress-fill{
+  height:100%;background:var(--card-color);border-radius:2px;
+  transition:width .8s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── QUIZ SCREEN ── */
+#quiz-screen{
+  display:none;position:fixed;inset:0;z-index:200;
+  background:var(--bg);overflow-y:auto;
+  animation:slideUp .35s cubic-bezier(.4,0,.2,1);
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+.quiz-shell{max-width:760px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+.quiz-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:2.5rem;padding-bottom:1.5rem;
+  border-bottom:1px solid var(--border);
+}
+.quiz-back{
+  display:flex;align-items:center;gap:.5rem;
+  background:none;border:1px solid var(--border);color:var(--txt-dim);
+  padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-size:.85rem;
+  font-family:'Inter',sans-serif;transition:var(--transition);
+}
+.quiz-back:hover{color:var(--txt);border-color:var(--txt-dim)}
+
+.quiz-subject-badge{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  padding:.35rem .9rem;border-radius:999px;border:1px solid;
+}
+
+.quiz-progress-ring-wrap{display:flex;align-items:center;gap:.5rem}
+#progress-text{font-family:'Space Grotesk',sans-serif;font-size:.9rem;color:var(--txt-dim)}
+
+.progress-ring{width:48px;height:48px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:4}
+.ring-fill{
+  fill:none;stroke-width:4;stroke-linecap:round;
+  stroke-dasharray:125.6;stroke-dashoffset:125.6;
+  transition:stroke-dashoffset .5s ease;
+}
+
+/* Question card */
+.q-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:2.2rem 2rem;margin-bottom:1.5rem;
+  position:relative;overflow:hidden;
+}
+.q-number{
+  font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt-dim);margin-bottom:.8rem;
+}
+.q-text{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.2rem;font-weight:500;line-height:1.5;margin-bottom:2rem;
+}
+.q-tip{
+  font-size:.78rem;color:var(--txt-dim);margin-bottom:1.2rem;
+  display:flex;align-items:center;gap:.4rem;
+}
+
+/* Options */
+.options-grid{display:flex;flex-direction:column;gap:.8rem}
+.option-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--txt);border-radius:12px;padding:1rem 1.2rem;
+  text-align:left;cursor:pointer;font-size:.95rem;
+  font-family:'Inter',sans-serif;transition:var(--transition);
+  display:flex;align-items:center;gap:.9rem;
+  position:relative;overflow:hidden;
+}
+.option-btn::before{
+  content:'';position:absolute;inset:0;
+  background:var(--option-hover,transparent);transition:var(--transition);
+}
+.option-btn:hover:not(:disabled){
+  border-color:var(--blue);
+  background:rgba(79,142,247,.08);
+}
+.opt-letter{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;letter-spacing:.04em;
+  font-family:'Space Grotesk',sans-serif;transition:var(--transition);
+}
+.option-btn.correct{
+  border-color:var(--green) !important;
+  background:rgba(34,212,123,.1) !important;
+}
+.option-btn.correct .opt-letter{background:var(--green);color:#000;border-color:var(--green)}
+.option-btn.wrong{
+  border-color:var(--red) !important;
+  background:rgba(255,90,126,.1) !important;
+}
+.option-btn.wrong .opt-letter{background:var(--red);color:#fff;border-color:var(--red)}
+.option-btn:disabled{cursor:default}
+
+.check-icon{margin-left:auto;font-size:1.1rem;display:none}
+.option-btn.correct .check-icon,.option-btn.wrong .check-icon{display:block}
+
+/* Explanation */
+.explanation{
+  background:var(--surface2);border-left:3px solid var(--green);
+  border-radius:0 10px 10px 0;padding:1rem 1.2rem;
+  font-size:.88rem;line-height:1.6;color:var(--txt-dim);
+  margin-top:1rem;animation:fadeIn .3s ease;
+}
+.explanation.wrong-exp{border-left-color:var(--red)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Next btn */
+.next-btn{
+  width:100%;padding:1rem;border-radius:12px;border:none;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;font-size:1rem;font-weight:600;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;letter-spacing:.02em;
+  transition:var(--transition);margin-top:1rem;
+  display:none;
+}
+.next-btn:hover{opacity:.88;transform:translateY(-1px)}
+
+/* Timer bar */
+.timer-bar-wrap{height:4px;background:var(--border);border-radius:2px;margin-bottom:2rem;overflow:hidden}
+.timer-bar{height:100%;background:linear-gradient(90deg,var(--mint),var(--blue));border-radius:2px;width:100%;transition:width .1s linear}
+
+/* ── RESULTS ── */
+#result-screen{
+  display:none;max-width:600px;margin:0 auto;
+  padding:4rem 1.5rem;text-align:center;
+  animation:fadeIn .4s ease;
+}
+.result-icon{font-size:4rem;margin-bottom:1rem}
+.result-score{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:5rem;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--blue),var(--mint));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.4rem;
+}
+.result-label{font-size:1.5rem;font-weight:600;margin-bottom:.5rem;font-family:'Space Grotesk',sans-serif}
+.result-sub{color:var(--txt-dim);margin-bottom:2.5rem;line-height:1.7}
+.result-breakdown{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.5rem;margin-bottom:2rem;text-align:left;
+}
+.breakdown-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.9rem;
+}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-val{font-weight:600;font-family:'Space Grotesk',sans-serif}
+.correct-val{color:var(--green)}
+.wrong-val{color:var(--red)}
+.result-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  padding:.8rem 1.8rem;border-radius:999px;border:none;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;
+  font-family:'Space Grotesk',sans-serif;transition:var(--transition);
+}
+.btn-primary:hover{opacity:.85;transform:translateY(-2px)}
+.btn-outline{
+  padding:.8rem 1.8rem;border-radius:999px;
+  border:1px solid var(--border);background:none;
+  color:var(--txt);font-size:.95rem;cursor:pointer;
+  font-family:'Inter',sans-serif;transition:var(--transition);
+}
+.btn-outline:hover{border-color:var(--txt-dim)}
+
+/* ── HOME SECTION LABEL ── */
+.home-section{padding:0 2.5rem;max-width:1200px;margin:0 auto 1.2rem;width:100%}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--surface);border:1px solid var(--border);
+  padding:.7rem 1.4rem;border-radius:999px;font-size:.88rem;
+  z-index:9999;opacity:0;transition:all .3s ease;pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+@media(max-width:600px){
+  nav{padding:.9rem 1.2rem}
+  .subject-grid,.home-section{padding-left:1.2rem;padding-right:1.2rem}
+  .hero{padding:3rem 1.2rem 2rem}
+  .q-card{padding:1.5rem 1.1rem}
+  .quiz-shell{padding:1.2rem 1rem 3rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<div class="shell">
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Prajan<span>.learn</span></div>
+  <div class="nav-right">
+    <div class="nav-score">
+      <span class="star-icon">★</span>
+      <span id="total-score">0</span> pts
+    </div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home-screen">
+  <section class="hero">
+    <div class="hero-eyebrow">Knowledge Platform</div>
+    <h1>Master Every Subject<br/>with <em>Precision Quizzes</em></h1>
+    <p>Deep-dive into Science, Mathematics, and Computer Science with professionally crafted questions and instant expert feedback.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">90+</div><div class="stat-lbl">Questions</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Subjects</div></div>
+      <div class="stat"><div class="stat-num">3</div><div class="stat-lbl">Difficulty Levels</div></div>
+    </div>
+  </section>
+
+  <div class="home-section">
+    <div class="section-title">Choose Your Subject</div>
+  </div>
+  <div class="subject-grid">
+    <div class="subject-card" data-subject="science" onclick="startQuiz('science')">
+      <div class="card-icon">🔬</div>
+      <div class="card-title">Science</div>
+      <div class="card-desc">Physics, Chemistry, Biology — explore the laws that govern our universe.</div>
+      <div class="card-meta">
+        <span class="card-badge">30 Questions</span>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-progress-bar"><div class="card-progress-fill" id="prog-science" style="width:0%"></div></div>
+    </div>
+    <div class="subject-card" data-subject="math" onclick="startQuiz('math')">
+      <div class="card-icon">∑</div>
+      <div class="card-title">Mathematics</div>
+      <div class="card-desc">Algebra, Calculus, Statistics — sharpen your analytical thinking.</div>
+      <div class="card-meta">
+        <span class="card-badge">30 Questions</span>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-progress-bar"><div class="card-progress-fill" id="prog-math" style="width:0%"></div></div>
+    </div>
+    <div class="subject-card" data-subject="cs" onclick="startQuiz('cs')">
+      <div class="card-icon">⟨/⟩</div>
+      <div class="card-title">Computer Science</div>
+      <div class="card-desc">Algorithms, Data Structures, Networks — build your technical foundation.</div>
+      <div class="card-meta">
+        <span class="card-badge">30 Questions</span>
+        <div class="card-arrow">→</div>
+      </div>
+      <div class="card-progress-bar"><div class="card-progress-fill" id="prog-cs" style="width:0%"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen">
+  <div class="quiz-shell">
+    <div class="quiz-header">
+      <button class="quiz-back" onclick="goHome()">← Back</button>
+      <span class="quiz-subject-badge" id="quiz-badge">Science</span>
+      <div class="quiz-progress-ring-wrap">
+        <span id="progress-text">1 / 10</span>
+        <svg class="progress-ring" viewBox="0 0 44 44">
+          <circle class="ring-bg" cx="22" cy="22" r="20"/>
+          <circle class="ring-fill" id="ring-fill" cx="22" cy="22" r="20"/>
+        </svg>
+      </div>
+    </div>
+    <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar"></div></div>
+
+    <div class="q-card">
+      <div class="q-number" id="q-number">Question 1</div>
+      <div class="q-text" id="q-text">Loading...</div>
+      <div class="q-tip" id="q-tip">💡 Select the best answer</div>
+      <div class="options-grid" id="options-grid"></div>
+      <div id="explanation-box"></div>
+    </div>
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question →</button>
+
+    <!-- Inline result (shown at end) -->
+    <div id="result-screen">
+      <div class="result-icon" id="result-icon">🏆</div>
+      <div class="result-score" id="result-score">0%</div>
+      <div class="result-label" id="result-label">Loading…</div>
+      <div class="result-sub" id="result-sub"></div>
+      <div class="result-breakdown" id="result-breakdown"></div>
+      <div class="result-actions">
+        <button class="btn-primary" id="retry-btn">Retry Quiz</button>
+        <button class="btn-outline" onclick="goHome()">Choose Subject</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
